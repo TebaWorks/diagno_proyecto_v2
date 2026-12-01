@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
-    android:background="@android:color/white"
+    android:background="@color/diagno_superficie"
     android:orientation="vertical"
     android:padding="16dp">
 

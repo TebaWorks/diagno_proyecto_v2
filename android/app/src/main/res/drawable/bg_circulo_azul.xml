@@ -1,3 +1,3 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
-    <solid android:color="#1E7CF2" />
+    <solid android:color="@color/diagno_naranja" />
 </shape>

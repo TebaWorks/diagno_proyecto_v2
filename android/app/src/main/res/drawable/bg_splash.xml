@@ -6,6 +6,6 @@
         android:centerY="0.3"
         android:endColor="#05080D"
         android:gradientRadius="700dp"
-        android:startColor="#12304F"
+        android:startColor="@color/diagno_superficie_elevada"
         android:type="radial" />
 </shape>

@@ -10,7 +10,7 @@
         android:pathData="M12,2a10,10 0,1 0,0 20a10,10 0,1 0,0 -20zM12,5a7,7 0,1 1,0 14a7,7 0,1 1,0 -14z" />
     <!-- centro -->
     <path
-        android:fillColor="#1B2D4F"
+        android:fillColor="@color/diagno_superficie_elevada"
         android:pathData="M12,9.5a2.5,2.5 0,1 0,0 5a2.5,2.5 0,1 0,0 -5z" />
     <!-- tornillos -->
     <path

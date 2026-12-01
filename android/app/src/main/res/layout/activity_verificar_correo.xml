@@ -4,7 +4,7 @@
     android:id="@+id/verificarRaiz"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/white"
+    android:background="@color/diagno_superficie"
     android:fillViewport="true">
 
     <LinearLayout

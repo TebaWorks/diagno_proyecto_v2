@@ -5,11 +5,11 @@
     android:viewportHeight="24">
     <!-- terminales -->
     <path
-        android:fillColor="#2B3340"
+        android:fillColor="@color/diagno_superficie_elevada"
         android:pathData="M5,5h3v2H5zM16,5h3v2h-3z" />
     <!-- cuerpo -->
     <path
-        android:fillColor="#2B3340"
+        android:fillColor="@color/diagno_superficie_elevada"
         android:pathData="M3,7h18v12H3z" />
     <!-- signos + y - -->
     <path

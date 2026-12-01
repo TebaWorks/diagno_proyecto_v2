@@ -4,7 +4,7 @@
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#111826"
+    android:background="@color/diagno_superficie_elevada"
     android:orientation="vertical">
 
     <LinearLayout
@@ -48,7 +48,7 @@
             android:gravity="center"
             android:lineSpacingExtra="3dp"
             android:text="Puedes revisar tu historial, guías guardadas y realizar chequeos básicos.\nLas consultas con IA estarán disponibles cuando recuperes la conexión."
-            android:textColor="#A9B4C6"
+            android:textColor="@color/texto_sec"
             android:textSize="14sp" />
 
         <com.google.android.material.button.MaterialButton
@@ -68,7 +68,7 @@
         android:id="@+id/bottomNav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#111826"
+        android:background="@color/diagno_superficie_elevada"
         app:itemIconTint="@color/nav_sin_conexion"
         app:itemTextColor="@color/nav_sin_conexion"
         app:menu="@menu/menu_bottom" />

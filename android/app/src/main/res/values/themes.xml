@@ -1,4 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.ProyectoFinal" parent="Theme.Material3.Light.NoActionBar" />
+    <style name="Theme.ProyectoFinal" parent="Theme.Material3.Dark.NoActionBar">
+        <!-- Colores de marca: eliminan los tonos rosados por defecto de Material -->
+        <item name="colorPrimary">@color/diagno_naranja</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/azul_claro</item>
+        <item name="colorOnPrimaryContainer">@color/diagno_texto</item>
+        <item name="colorSecondary">@color/diagno_naranja_claro</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/diagno_superficie_elevada</item>
+        <item name="colorOnSecondaryContainer">@color/diagno_texto</item>
+        <item name="colorTertiary">@color/diagno_naranja_claro</item>
+        <item name="colorTertiaryContainer">@color/diagno_superficie_elevada</item>
+        <item name="colorOnTertiaryContainer">@color/diagno_texto</item>
+        <item name="colorSurface">@color/diagno_superficie</item>
+        <item name="colorOnSurface">@color/diagno_texto</item>
+        <item name="colorSurfaceVariant">@color/diagno_superficie_elevada</item>
+        <item name="colorOnSurfaceVariant">@color/diagno_texto_sec</item>
+        <item name="colorSurfaceContainer">@color/diagno_superficie</item>
+        <item name="colorSurfaceContainerHigh">@color/diagno_superficie_elevada</item>
+        <item name="colorOutline">@color/diagno_borde</item>
+        <item name="colorError">@color/error</item>
+        <item name="android:colorBackground">@color/diagno_fondo</item>
+        <item name="android:windowBackground">@color/diagno_fondo</item>
+        <item name="android:statusBarColor">@color/diagno_fondo</item>
+        <item name="android:navigationBarColor">@color/diagno_fondo</item>
+    </style>
 </resources>

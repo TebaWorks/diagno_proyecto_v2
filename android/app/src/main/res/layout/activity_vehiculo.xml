@@ -81,14 +81,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="+"
-                android:textColor="#1E7CF2"
+                android:textColor="@color/diagno_naranja"
                 android:textSize="32sp"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Agregar vehículo"
-                android:textColor="#1E7CF2"/>
+                android:textColor="@color/diagno_naranja"/>
         </LinearLayout>
 
     </LinearLayout>

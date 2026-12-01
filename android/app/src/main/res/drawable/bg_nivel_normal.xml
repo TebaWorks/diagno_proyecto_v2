@@ -1,5 +1,5 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="#F3F4F8" />
+    <solid android:color="@color/diagno_superficie" />
     <corners android:radius="16dp" />
-    <stroke android:width="1.5dp" android:color="#F3F4F8" />
+    <stroke android:width="1.5dp" android:color="@color/diagno_superficie" />
 </shape>
