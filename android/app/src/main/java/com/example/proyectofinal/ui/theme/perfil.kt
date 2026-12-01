@@ -191,7 +191,10 @@ class perfil : ComponentActivity() {
         nav.setOnItemSelectedListener {
             when (it.itemId) {
                 R.id.nav_inicio -> { finish(); true }
-                R.id.nav_chat -> { toast("Chat"); true }
+                R.id.nav_chat -> {
+                    startActivity(Intent(this, chat_con_ia::class.java))
+                    false // así "Perfil" sigue marcado al volver
+                }
                 R.id.nav_vehiculos -> {
                     abrirVehiculos()
                     false // así "Perfil" sigue marcado al volver
