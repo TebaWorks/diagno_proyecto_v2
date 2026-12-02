@@ -19,7 +19,7 @@
         android:background="@drawable/bg_circulo_azul"
         android:contentDescription="@null"
         android:padding="9dp"
-        app:tint="@color/white" />
+        android:tint="@color/white" />
 
     <LinearLayout
         android:layout_width="0dp"

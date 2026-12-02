@@ -26,5 +26,5 @@
         android:contentDescription="Más información"
         android:padding="8dp"
         android:src="@drawable/ic_chequeo_info"
-        app:tint="@color/texto_sec" />
+        android:tint="@color/texto_sec" />
 </LinearLayout>

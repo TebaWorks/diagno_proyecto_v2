@@ -93,6 +93,13 @@ class perfil : ComponentActivity() {
             val mostrar = cardEditar.visibility != View.VISIBLE
             cardEditar.visibility = if (mostrar) View.VISIBLE else View.GONE
             tvEditar.text = if (mostrar) "Listo" else "Editar"
+            if (mostrar) {
+                cardEditar.post {
+                    (cardEditar.parent.parent as? android.widget.ScrollView)
+                        ?.smoothScrollTo(0, cardEditar.top)
+                    findViewById<View>(R.id.etPerfilNombre).requestFocus()
+                }
+            }
         }
 
         // Modo sin conexión: se guarda la preferencia en el dispositivo

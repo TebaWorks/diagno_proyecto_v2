@@ -114,7 +114,7 @@
             android:contentDescription="Quitar foto"
             android:padding="8dp"
             android:src="@android:drawable/ic_menu_close_clear_cancel"
-            app:tint="@color/texto_sec" />
+            android:tint="@color/texto_sec" />
     </LinearLayout>
 
     <!-- Barra para escribir -->
@@ -134,7 +134,7 @@
             android:contentDescription="Adjuntar"
             android:padding="8dp"
             android:src="@android:drawable/ic_input_add"
-            app:tint="@color/texto_sec" />
+            android:tint="@color/texto_sec" />
 
         <EditText
             android:id="@+id/etMensaje"
@@ -163,6 +163,6 @@
             android:contentDescription="Enviar"
             android:padding="11dp"
             android:src="@android:drawable/ic_menu_send"
-            app:tint="@android:color/white" />
+            android:tint="@android:color/white" />
     </LinearLayout>
 </LinearLayout>

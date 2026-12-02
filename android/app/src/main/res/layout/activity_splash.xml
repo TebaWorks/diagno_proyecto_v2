@@ -40,7 +40,7 @@
                 android:layout_height="44dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_nivel_engranaje"
-                app:tint="@color/splash_azul" />
+                android:tint="@color/splash_azul" />
 
             <TextView
                 android:layout_width="wrap_content"

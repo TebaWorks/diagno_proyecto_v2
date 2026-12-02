@@ -79,6 +79,9 @@
             android:name=".ui.theme.NotificacionesActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.theme.GuiaInicioActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.theme.ConfiguracionActivity"
             android:exported="false" />
         <activity

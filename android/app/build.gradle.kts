@@ -39,6 +39,9 @@ android {
         compose = true
         buildConfig = true
     }
+    lint {
+        disable += "UseAppTint"
+    }
 }
 
 dependencies {

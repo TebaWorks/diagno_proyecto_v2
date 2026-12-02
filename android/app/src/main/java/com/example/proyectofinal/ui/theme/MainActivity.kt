@@ -88,6 +88,17 @@ class MainActivity : ComponentActivity() {
         findViewById<View>(R.id.cardHistorial).setOnClickListener {
             startActivity(Intent(this, HistorialActivity::class.java))
         }
+        // Campana: notificaciones
+        findViewById<View>(R.id.btnCampana).setOnClickListener {
+            startActivity(Intent(this, NotificacionesActivity::class.java))
+        }
+
+        // Banner y su botón: guía de inicio rápido
+        val abrirGuia = View.OnClickListener {
+            startActivity(Intent(this, GuiaInicioActivity::class.java))
+        }
+        findViewById<View>(R.id.bannerGuia).setOnClickListener(abrirGuia)
+        findViewById<View>(R.id.btnBanner).setOnClickListener(abrirGuia)
 
         findViewById<BottomNavigationView>(R.id.bottomNav).setOnItemSelectedListener {
             when (it.itemId) {

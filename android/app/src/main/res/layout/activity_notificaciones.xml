@@ -75,7 +75,7 @@
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:src="@drawable/ic_perfil_auto"
-                        app:tint="@color/texto_sec" />
+                        android:tint="@color/texto_sec" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -123,7 +123,7 @@
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:src="@drawable/ic_perfil_historial"
-                        app:tint="@color/texto_sec" />
+                        android:tint="@color/texto_sec" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -171,7 +171,7 @@
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:src="@drawable/ic_perfil_notif"
-                        app:tint="@color/texto_sec" />
+                        android:tint="@color/texto_sec" />
 
                     <LinearLayout
                         android:layout_width="0dp"

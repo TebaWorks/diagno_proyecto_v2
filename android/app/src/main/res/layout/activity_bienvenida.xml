@@ -30,7 +30,7 @@
                 android:layout_height="40dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_nivel_engranaje"
-                app:tint="@color/azul" />
+                android:tint="@color/azul" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -82,7 +82,7 @@
                     android:contentDescription="@null"
                     android:padding="10dp"
                     android:src="@drawable/ic_bienv_ia"
-                    app:tint="@color/azul" />
+                    android:tint="@color/azul" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -122,7 +122,7 @@
                     android:contentDescription="@null"
                     android:padding="10dp"
                     android:src="@drawable/ic_bienv_guia"
-                    app:tint="@color/azul" />
+                    android:tint="@color/azul" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -162,7 +162,7 @@
                     android:contentDescription="@null"
                     android:padding="10dp"
                     android:src="@drawable/ic_bienv_cuidado"
-                    app:tint="@color/azul" />
+                    android:tint="@color/azul" />
 
                 <LinearLayout
                     android:layout_width="0dp"

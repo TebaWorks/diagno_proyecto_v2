@@ -88,7 +88,7 @@
                         android:contentDescription="Información"
                         android:padding="3dp"
                         android:src="@drawable/ic_chequeo_info"
-                        app:tint="@color/azul" />
+                        android:tint="@color/azul" />
                 </LinearLayout>
 
                 <TextView

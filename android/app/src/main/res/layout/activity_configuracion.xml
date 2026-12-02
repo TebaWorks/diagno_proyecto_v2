@@ -62,7 +62,7 @@
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:src="@drawable/ic_perfil_config"
-                        app:tint="@color/texto_sec" />
+                        android:tint="@color/texto_sec" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -91,7 +91,7 @@
                         android:layout_width="22dp"
                         android:layout_height="22dp"
                         android:src="@drawable/ic_perfil_flecha"
-                        app:tint="@color/texto_sec" />
+                        android:tint="@color/texto_sec" />
                 </LinearLayout>
 
                 <View
@@ -109,7 +109,7 @@
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:src="@drawable/ic_perfil_notif"
-                        app:tint="@color/texto_sec" />
+                        android:tint="@color/texto_sec" />
 
                     <TextView
                         android:layout_width="0dp"
@@ -124,7 +124,7 @@
                         android:layout_width="22dp"
                         android:layout_height="22dp"
                         android:src="@drawable/ic_perfil_flecha"
-                        app:tint="@color/texto_sec" />
+                        android:tint="@color/texto_sec" />
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -248,7 +248,7 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:src="@drawable/ic_perfil_offline"
-                    app:tint="@color/texto_sec" />
+                    android:tint="@color/texto_sec" />
 
                 <LinearLayout
                     android:layout_width="0dp"
