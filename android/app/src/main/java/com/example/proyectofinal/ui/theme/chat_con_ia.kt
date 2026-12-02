@@ -116,11 +116,16 @@ class chat_con_ia : ComponentActivity() {
         findViewById<View>(R.id.btnQuitarAdjunto).setOnClickListener { quitarAdjunto() }
         btnEnviar.setOnClickListener { enviar() }
 
-        agregarMensaje(
-            "¡Hola! Soy Diagno, tu asistente automotriz. Puedes contarme qué problema " +
-                    "tienes, hacerme cualquier consulta o enviarme una foto de tu vehículo.",
-            esUsuario = false
-        )
+        val idPrevio = intent.getStringExtra("consulta_id")
+        if (idPrevio != null) {
+            cargarConversacion(idPrevio)
+        } else {
+            agregarMensaje(
+                "¡Hola! Soy Diagno, tu asistente automotriz. Puedes contarme qué problema " +
+                        "tienes, hacerme cualquier consulta o enviarme una foto de tu vehículo.",
+                esUsuario = false
+            )
+        }
         if (!Conexion.hayInternet(this)) {
             agregarMensaje(
                 "Estás sin conexión. Responderé con la información guardada en tu teléfono. " +
@@ -147,6 +152,40 @@ class chat_con_ia : ComponentActivity() {
                 }
             } catch (e: Exception) {
                 Log.e("CHAT", "No se pudo cargar el contexto", e)
+            }
+        }
+    }
+
+    // Carga una conversación guardada y la deja lista para seguir escribiendo
+    private fun cargarConversacion(id: String) {
+        lifecycleScope.launch {
+            try {
+                val c = consultaRepo.obtenerUna(id)
+                if (c == null) {
+                    agregarMensaje("No encontré esa conversación.", esUsuario = false)
+                    return@launch
+                }
+                consultaId = c.id
+                historial.clear()
+                historial.addAll(c.mensajes)
+                c.mensajes.forEach { m ->
+                    agregarMensaje(
+                        m.content.replace("[Foto adjunta]", "📷"),
+                        esUsuario = m.role == "user",
+                        conHora = false
+                    )
+                }
+                agregarMensaje(
+                    "Conversación retomada. Puedes seguir preguntando.",
+                    esUsuario = false,
+                    conHora = false
+                )
+            } catch (e: Exception) {
+                Log.e("CHAT", "No se pudo cargar la conversación", e)
+                agregarMensaje(
+                    "No pude cargar la conversación. Revisa tu conexión.",
+                    esUsuario = false
+                )
             }
         }
     }
@@ -459,7 +498,7 @@ class chat_con_ia : ComponentActivity() {
                 background = GradientDrawable().apply {
                     setColor(
                         if (esUsuario) ContextCompat.getColor(context, R.color.azul)
-                        else ContextCompat.getColor(context, android.R.color.white)
+                        else ContextCompat.getColor(context, R.color.diagno_superficie_elevada)
                     )
                     val g = px(16).toFloat()
                     val p = px(4).toFloat()

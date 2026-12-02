@@ -52,6 +52,14 @@ class ConsultaRepositorio {
             .sortedByDescending { it.creado_en }
     }
 
+    // Una consulta puntual, para continuarla en el chat
+    suspend fun obtenerUna(id: String): Consulta? {
+        return supabase.from("consulta")
+            .select { filter { eq("id", id) } }
+            .decodeList<Consulta>()
+            .firstOrNull()
+    }
+
     suspend fun eliminar(id: String) {
         supabase.from("consulta").delete { filter { eq("id", id) } }
     }

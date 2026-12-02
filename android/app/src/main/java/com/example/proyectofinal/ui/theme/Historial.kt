@@ -126,20 +126,13 @@ class HistorialActivity : ComponentActivity() {
         }
     }
 
+    // Abre la conversación en el chat, con sus mensajes, para poder continuarla
     private fun verConversacion(c: Consulta) {
-        val texto = c.mensajes.joinToString("\n\n") { m ->
-            if (m.role == "user") {
-                "Tú: " + m.content.replace("[Foto adjunta]", "(foto adjunta)")
-            } else {
-                "Diagno: " + m.content
-            }
-        }.ifBlank { "Esta consulta no tiene mensajes." }
-
-        MaterialAlertDialogBuilder(this)
-            .setTitle(c.titulo)
-            .setMessage(texto)
-            .setPositiveButton("Cerrar", null)
-            .show()
+        val id = c.id ?: return
+        startActivity(
+            android.content.Intent(this, chat_con_ia::class.java)
+                .putExtra("consulta_id", id)
+        )
     }
 
     private fun eliminar(c: Consulta) {
