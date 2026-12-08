@@ -32,9 +32,7 @@ Genera fichas para que la app responda SIN internet a la consulta y a situacione
 
 Usa la respuesta dada como base. No inventes datos técnicos. Si la consulta no es automotriz, devuelve una lista vacía.
 
-Genera como máximo 2 fichas, priorizando:
-1. La consulta principal.
-2. Una situación cercana que pueda confundirse o preguntarse de otra manera.
+Genera exactamente 1 ficha, centrada en la consulta principal. Incluye en "preguntas_similares" las otras formas en que alguien podría preguntar lo mismo.
 
 Cada ficha debe ser compacta y fácil de encontrar:
 
@@ -96,7 +94,7 @@ const ESQUEMA_FICHAS = {
   properties: {
     fichas: {
       type: "ARRAY",
-      maxItems: 2,
+      maxItems: 1,
       items: {
         type: "OBJECT",
         properties: {
@@ -281,12 +279,12 @@ function construirContenido(historial: any[], mensaje: string, imagen: any) {
 }
 
 // Llama a Gemini pidiendo JSON con el esquema indicado; reintenta una vez si está sobrecargado
-async function pedirJSON(sistema: string, contents: any[], esquema: any) {
-  const modelo = Deno.env.get("GEMINI_MODEL") ?? "gemini-3.5-flash-lite";
+async function pedirJSON(sistema: string, contents: any[], esquema: any, modeloForzado?: string, maxSalida = 1024) {
+  const modelo = modeloForzado ?? Deno.env.get("GEMINI_MODEL") ?? "gemini-3.5-flash-lite";
   const cuerpo = JSON.stringify({
     system_instruction: { parts: [{ text: sistema }] },
     contents,
-    generationConfig: { responseMimeType: "application/json", responseSchema: esquema },
+    generationConfig: { responseMimeType: "application/json", responseSchema: esquema, maxOutputTokens: maxSalida },
   });
 
   for (let intento = 1; intento <= 2; intento++) {
@@ -308,23 +306,30 @@ async function pedirJSON(sistema: string, contents: any[], esquema: any) {
     }
     const datos = await r.json();
     const texto = datos.candidates?.[0]?.content?.parts?.map((p: any) => p.text ?? "").join("") ?? "";
+    const u = datos.usageMetadata ?? {};
+    const uso = {
+      entrada: u.promptTokenCount ?? 0,
+      salida: (u.candidatesTokenCount ?? 0) + (u.thoughtsTokenCount ?? 0),
+      total: u.totalTokenCount ?? 0,
+    };
     try {
-      return { modelo, datos: JSON.parse(texto), texto };
+      return { modelo, datos: JSON.parse(texto), texto, uso };
     } catch {
-      return { modelo, datos: null, texto };
+      return { modelo, datos: null, texto, uso };
     }
   }
   throw new Error("GEMINI_ERROR");
 }
 
 async function preguntarGemini(sistema: string, contents: any[]) {
-  const { modelo, datos: o, texto } = await pedirJSON(sistema, contents, ESQUEMA);
+  const { modelo, datos: o, texto, uso } = await pedirJSON(sistema, contents, ESQUEMA);
   if (!o) {
-    return { modelo, respuesta: texto || "No pude generar una respuesta.", necesita_busqueda: false,
+    return { modelo, uso, respuesta: texto || "No pude generar una respuesta.", necesita_busqueda: false,
              consulta_busqueda: "", derivar_taller: false };
   }
   return {
     modelo,
+    uso,
     respuesta: String(o.respuesta ?? "No pude generar una respuesta."),
     necesita_busqueda: o.necesita_busqueda === true,
     consulta_busqueda: String(o.consulta_busqueda ?? ""),
@@ -337,12 +342,14 @@ async function generarFichas(admin: any, usuarioId: string, nombreVehiculo: stri
                              pregunta: string, respuesta: string, derivar: boolean) {
   const sistema = INSTRUCCIONES_FICHAS + (nombreVehiculo ? `\nVehículo: ${nombreVehiculo}.` : "");
   const contents = [{ role: "user", parts: [{ text: `CONSULTA: ${pregunta}\n\nRESPUESTA DADA: ${respuesta}` }] }];
-  const { datos } = await pedirJSON(sistema, contents, ESQUEMA_FICHAS);
+  const modeloFichas = Deno.env.get("GEMINI_MODEL_FICHAS") ?? undefined;
+  const { datos, uso, modelo } = await pedirJSON(sistema, contents, ESQUEMA_FICHAS, modeloFichas, 800);
+  console.log("Tokens fichas:", modelo, uso.entrada, uso.salida);
   const marcaModelo = limpiarLista(nombreVehiculo.split(" "), 3, true);
 
   const filas = (Array.isArray(datos?.fichas) ? datos.fichas : [])
     .filter((f: any) => f?.titulo && f?.respuesta_intermedio)
-    .slice(0, 2)
+    .slice(0, 1)
     .map((f: any) => ({
       usuario_id: usuarioId,
       titulo: String(f.titulo).slice(0, 120),
@@ -468,7 +475,7 @@ Deno.serve(async (req) => {
     if (esAnalisis) {
       const sistemaA = INSTRUCCIONES_ANALISIS + "\n" + textoNivel + "\n\n=== INFORMACIÓN DEL VEHÍCULO ===\n" + conocimiento.texto;
       const contentsA = construirContenido(historial, "Entrega el resultado del análisis de esta conversación en el formato indicado.", imagen);
-      const { datos } = await pedirJSON(sistemaA, contentsA, ESQUEMA_ANALISIS);
+      const { datos } = await pedirJSON(sistemaA, contentsA, ESQUEMA_ANALISIS, undefined, 1500);
       if (!datos) return json({ error: "La IA no devolvió un análisis válido." }, 502);
       return json({ conversacion_id, analisis: datos });
     }
@@ -485,6 +492,7 @@ Deno.serve(async (req) => {
 
     const inicio = Date.now();
     let res = await preguntarGemini(sistema, contents);
+    const tokens = { entrada: res.uso.entrada, salida: res.uso.salida, llamadas: 1 };
 
     // 9. Búsqueda web solo si hace falta (o si se fuerza para pruebas)
     let fuentes: any[] = [];
@@ -496,6 +504,9 @@ Deno.serve(async (req) => {
       if (fuentes.length > 0) {
         const bloqueWeb = fuentes.map((f, i) => `[${i + 1}] ${f.titulo} (${f.url})\n${f.contenido}`).join("\n\n");
         res = await preguntarGemini(sistema + "\n\n=== RESULTADOS WEB (apoyo) ===\n" + bloqueWeb + "\n" + INSTRUCCIONES_WEB, contents);
+        tokens.entrada += res.uso.entrada;
+        tokens.salida += res.uso.salida;
+        tokens.llamadas += 1;
       }
     }
     const tiempo_ms = Date.now() - inicio;
@@ -508,6 +519,7 @@ Deno.serve(async (req) => {
         modelo: res.modelo, tiempo_ms, nivel, con_imagen: !!imagen,
         uso_web: fuentes.length > 0, consulta_web: consultaWeb, fuentes: fuentesCortas,
         derivar_taller: res.derivar_taller,
+        tokens,
       },
     }).select("id").single();
     if (errorIA) console.error("No se guardó la respuesta:", errorIA);
