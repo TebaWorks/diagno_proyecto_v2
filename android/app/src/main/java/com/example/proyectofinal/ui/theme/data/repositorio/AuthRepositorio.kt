@@ -58,7 +58,7 @@ class AuthRepositorio {
         clave: String,
         aceptaCompartir: Boolean = false
     ): Boolean {
-        supabase.auth.signUpWith(Email) {
+        val usuario = supabase.auth.signUpWith(Email) {
             email = correo
             password = clave
             data = buildJsonObject {
@@ -67,6 +67,10 @@ class AuthRepositorio {
                 put("acepta_compartir", aceptaCompartir)
                 put("version_politica", VERSION_POLITICA)
             }
+        }
+        // Si el correo ya existe, Supabase responde sin identidades y no envía correo
+        if (usuario != null && usuario.identities.isNullOrEmpty()) {
+            throw IllegalStateException("User already registered")
         }
         return supabase.auth.currentUserOrNull() == null
     }

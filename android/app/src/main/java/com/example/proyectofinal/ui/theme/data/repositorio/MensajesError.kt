@@ -18,7 +18,7 @@ fun mensajeErrorAuth(e: Throwable): String {
             "El código es incorrecto o ya venció. Pide uno nuevo."
         "invalid login credentials" in texto -> "Correo o contraseña incorrectos."
         "already registered" in texto || "already been registered" in texto ->
-            "Ese correo ya tiene una cuenta. Inicia sesión."
+            "Ese correo ya tiene una cuenta. Inicia sesión con tu contraseña o con Google."
         "password" in texto && ("least" in texto || "weak" in texto || "short" in texto || "should contain" in texto) ->
             "La contraseña debe tener al menos 8 caracteres, con letras y números."
         "rate limit" in texto || "too many" in texto || "security purposes" in texto ->
