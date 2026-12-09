@@ -7,7 +7,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.ComponentActivity
+import androidx.fragment.app.FragmentActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -21,7 +21,8 @@ import com.example.proyectofinal.data.repositorio.EstadoSesion
 import com.example.proyectofinal.data.repositorio.SesionLocal
 import com.example.proyectofinal.data.repositorio.SincronizacionOffline
 
-class MainActivity : ComponentActivity() {
+
+class MainActivity : FragmentActivity() {
 
     private lateinit var layoutBienvenida: View
     private lateinit var layoutInicio: View
@@ -48,26 +49,20 @@ class MainActivity : ComponentActivity() {
             startActivity(Intent(this, LoginActivity::class.java))
         }
         findViewById<Button>(R.id.btnCrearCuenta).setOnClickListener {
-            startActivity(Intent(this, crear_cuenta::class.java))
+            Captcha.verificar(this) {
+                startActivity(Intent(this, crear_cuenta::class.java))
+            }
         }
 
-        // Continuar con Google desde la pantalla de acceso
-        // Continuar con Google desde la pantalla de bienvenida
+        // Continuar con Google: primero el captcha, luego consentimiento y selector de cuentas
         val btnGoogle = findViewById<Button>(R.id.btnGoogleBienvenida)
-
         btnGoogle.setOnClickListener {
-            if (!Conexion.hayInternet(this)) {
-                toast("Necesitas internet para iniciar sesión")
-                return@setOnClickListener
+            Captcha.verificar(this) {
+                startActivity(
+                    Intent(this, ConsentimientoActivity::class.java)
+                        .putExtra(ConsentimientoActivity.EXTRA_FLUJO_GOOGLE, true)
+                )
             }
-
-            startActivity(
-                Intent(this, ConsentimientoActivity::class.java)
-                    .putExtra(
-                        ConsentimientoActivity.EXTRA_FLUJO_GOOGLE,
-                        true
-                    )
-            )
         }
 
         // Términos y privacidad

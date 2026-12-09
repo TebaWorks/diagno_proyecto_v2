@@ -24,7 +24,10 @@ android {
 
         // Reemplaza con los datos de tu proyecto (Project Settings > API)
         buildConfigField("String", "SUPABASE_URL", "\"https://utqtxuxdizxavagckblf.supabase.co\"")
-        buildConfigField("String", "SUPABASE_KEY", "\"sb_publishable_v0NLU7ZpsVESMxyb73m94g_VwXbHfwD\"")}
+        buildConfigField("String", "SUPABASE_KEY", "\"sb_publishable_v0NLU7ZpsVESMxyb73m94g_VwXbHfwD\"")
+        // hCaptcha: clave pública del sitio (la de prueba siempre aprueba; reemplazar por la real)
+        buildConfigField("String", "HCAPTCHA_SITE_KEY", "\"10000000-ffff-ffff-ffff-000000000001\"")
+    }
 
     buildTypes {
         release {
@@ -88,4 +91,7 @@ dependencies {
     implementation("androidx.camera:camera-camera2:1.6.1")
     implementation("androidx.camera:camera-lifecycle:1.6.1")
     implementation("androidx.camera:camera-view:1.6.1")
+
+    // hCaptcha (verificación antes de ingresar)
+    implementation("com.github.hCaptcha.hcaptcha-android-sdk:sdk:5.2.0")
 }
