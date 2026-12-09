@@ -246,7 +246,7 @@ class RecuperarClaveActivity : ComponentActivity() {
         return false
     }
 
-    private fun aviso(texto: String) = Toast.makeText(this, texto, Toast.LENGTH_LONG).show()
+    private fun aviso(texto: String) = Aviso.makeText(this, texto, Toast.LENGTH_LONG).show()
 
     private fun iniciarEspera() {
         temporizador?.cancel()

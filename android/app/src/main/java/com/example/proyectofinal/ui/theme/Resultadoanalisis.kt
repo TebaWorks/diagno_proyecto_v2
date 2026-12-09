@@ -39,7 +39,7 @@ class ResultadoAnalisisActivity : ComponentActivity() {
         val diagnostico = try {
             Json { ignoreUnknownKeys = true }.decodeFromString(Diagnostico.serializer(), texto ?: "")
         } catch (e: Exception) {
-            Toast.makeText(this, "No se pudo mostrar el análisis", Toast.LENGTH_SHORT).show()
+            Aviso.makeText(this, "No se pudo mostrar el análisis", Toast.LENGTH_SHORT).show()
             finish()
             return
         }

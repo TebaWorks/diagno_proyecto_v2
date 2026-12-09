@@ -176,7 +176,7 @@ class crear_cuenta : ComponentActivity() {
     private fun crearCuenta() {
         if (!cbPrivacidad.isChecked || !cbMayorEdad.isChecked) return
         if (!Conexion.hayInternet(this)) {
-            Toast.makeText(this, "Necesitas internet para crear tu cuenta", Toast.LENGTH_LONG).show()
+            Aviso.makeText(this, "Necesitas internet para crear tu cuenta", Toast.LENGTH_LONG).show()
             return
         }
 
@@ -198,7 +198,7 @@ class crear_cuenta : ComponentActivity() {
                     cargando(false)
                 } else {
                     // Confirm email desactivado: la cuenta queda lista de inmediato
-                    Toast.makeText(this@crear_cuenta, "¡Cuenta creada! Bienvenido, $nombre", Toast.LENGTH_SHORT).show()
+                    Aviso.makeText(this@crear_cuenta, "¡Cuenta creada! Bienvenido, $nombre", Toast.LENGTH_SHORT).show()
                     continuarTrasIngreso()
                 }
             } catch (e: Exception) {
@@ -210,7 +210,7 @@ class crear_cuenta : ComponentActivity() {
                     mostrarPaso(1)
                     tilCorreo.error = mensaje
                 } else {
-                    Toast.makeText(this@crear_cuenta, mensaje, Toast.LENGTH_LONG).show()
+                    Aviso.makeText(this@crear_cuenta, mensaje, Toast.LENGTH_LONG).show()
                 }
             }
         }

@@ -1,6 +1,8 @@
 package com.example.proyectofinal.ui.theme
 
+import android.graphics.Typeface
 import android.os.Bundle
+import android.view.Gravity
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
@@ -48,15 +50,15 @@ class GuiaPasosActivity : ComponentActivity() {
         }
 
         pasos = try {
-            Json { ignoreUnknownKeys = true }.decodeFromString(
-                Diagnostico.serializer(),
+            val json = Json { ignoreUnknownKeys = true }
+            json.decodeFromString<Diagnostico>(
                 intent.getStringExtra(ResultadoAnalisisActivity.EXTRA_DIAGNOSTICO) ?: ""
             ).pasos
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             emptyList()
         }
         if (pasos.isEmpty()) {
-            Toast.makeText(this, "No hay pasos para mostrar", Toast.LENGTH_SHORT).show()
+            Aviso.makeText(this, "No hay pasos para mostrar", Toast.LENGTH_SHORT).show()
             finish()
             return
         }
@@ -78,7 +80,7 @@ class GuiaPasosActivity : ComponentActivity() {
         mostrar()
     }
 
-    // Círculos numerados unidos por líneas: 1 ─ 2 ─ 3 ─ 4
+    // Círculos numerados unidos por líneas: 1 - 2 - 3 - 4
     private fun crearIndicador() {
         val dp = resources.displayMetrics.density
         val tam = ((if (pasos.size > 6) 26 else 32) * dp).toInt()
@@ -96,8 +98,8 @@ class GuiaPasosActivity : ComponentActivity() {
             val circulo = TextView(this).apply {
                 text = (i + 1).toString()
                 textSize = 14f
-                gravity = android.view.Gravity.CENTER
-                setTypeface(typeface, android.graphics.Typeface.BOLD)
+                gravity = Gravity.CENTER
+                setTypeface(typeface, Typeface.BOLD)
                 layoutParams = LinearLayout.LayoutParams(tam, tam)
             }
             circulos.add(circulo)

@@ -13,7 +13,7 @@ import com.hcaptcha.sdk.HCaptchaTheme
 object Captcha {
     fun verificar(activity: FragmentActivity, alPasar: () -> Unit) {
         if (!Conexion.hayInternet(activity)) {
-            Toast.makeText(activity, "Necesitas internet para continuar", Toast.LENGTH_SHORT).show()
+            Aviso.makeText(activity, "Necesitas internet para continuar", Toast.LENGTH_SHORT).show()
             return
         }
         val config = HCaptchaConfig.builder()
@@ -27,7 +27,7 @@ object Captcha {
         hCaptcha.addOnFailureListener { e ->
             Log.w("CAPTCHA", "Verificación no completada: ${e.hCaptchaError}")
             if (e.hCaptchaError != HCaptchaError.CHALLENGE_CLOSED) {
-                Toast.makeText(
+                Aviso.makeText(
                     activity,
                     "No pudimos verificar que eres una persona. Intenta de nuevo.",
                     Toast.LENGTH_LONG

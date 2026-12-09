@@ -52,7 +52,7 @@ class VehiculoActivity : AppCompatActivity() {
             } catch (e: Exception) {
                 Log.e("VEHICULO", "No se pudo cargar", e)
                 val guardados = cache.vehiculos()
-                Toast.makeText(
+                Aviso.makeText(
                     this@VehiculoActivity,
                     if (guardados.isEmpty()) "No se pudo cargar: ${e.message}"
                     else "Sin conexión: mostrando tus vehículos guardados",
@@ -97,7 +97,7 @@ class VehiculoActivity : AppCompatActivity() {
                 mostrar()
             } catch (e: Exception) {
                 Log.e("VEHICULO", "No se pudo eliminar", e)
-                Toast.makeText(
+                Aviso.makeText(
                     this@VehiculoActivity,
                     "No se pudo eliminar: ${e.message}",
                     Toast.LENGTH_LONG

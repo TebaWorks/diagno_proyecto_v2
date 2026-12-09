@@ -294,5 +294,5 @@ class perfil : ComponentActivity() {
         GemmaLocal.liberar()                   // memoria de la IA local
     }
 
-    private fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+    private fun toast(msg: String) = Aviso.makeText(this, msg, Toast.LENGTH_SHORT).show()
 }

@@ -87,7 +87,7 @@ class VerificarCorreoActivity : ComponentActivity() {
             return
         }
         if (!Conexion.hayInternet(this)) {
-            Toast.makeText(this, "Necesitas internet para verificar tu correo", Toast.LENGTH_LONG).show()
+            Aviso.makeText(this, "Necesitas internet para verificar tu correo", Toast.LENGTH_LONG).show()
             return
         }
 
@@ -95,7 +95,7 @@ class VerificarCorreoActivity : ComponentActivity() {
         lifecycleScope.launch {
             try {
                 auth.verificarCodigoRegistro(correo, codigo)
-                Toast.makeText(this@VerificarCorreoActivity, "¡Correo verificado!", Toast.LENGTH_SHORT).show()
+                Aviso.makeText(this@VerificarCorreoActivity, "¡Correo verificado!", Toast.LENGTH_SHORT).show()
                 continuarTrasIngreso()
             } catch (e: Exception) {
                 Log.e("VERIFICAR", "Código rechazado", e)
@@ -107,18 +107,18 @@ class VerificarCorreoActivity : ComponentActivity() {
 
     private fun reenviar() {
         if (!Conexion.hayInternet(this)) {
-            Toast.makeText(this, "Necesitas internet para reenviar el código", Toast.LENGTH_LONG).show()
+            Aviso.makeText(this, "Necesitas internet para reenviar el código", Toast.LENGTH_LONG).show()
             return
         }
         btnReenviar.isEnabled = false
         lifecycleScope.launch {
             try {
                 auth.reenviarCodigoRegistro(correo)
-                Toast.makeText(this@VerificarCorreoActivity, "Te enviamos un código nuevo", Toast.LENGTH_SHORT).show()
+                Aviso.makeText(this@VerificarCorreoActivity, "Te enviamos un código nuevo", Toast.LENGTH_SHORT).show()
                 iniciarEspera()
             } catch (e: Exception) {
                 Log.e("VERIFICAR", "No se pudo reenviar", e)
-                Toast.makeText(this@VerificarCorreoActivity, mensajeErrorAuth(e), Toast.LENGTH_LONG).show()
+                Aviso.makeText(this@VerificarCorreoActivity, mensajeErrorAuth(e), Toast.LENGTH_LONG).show()
                 btnReenviar.isEnabled = true
             }
         }

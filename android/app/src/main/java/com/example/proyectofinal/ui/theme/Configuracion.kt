@@ -73,7 +73,7 @@ class ConfiguracionActivity : ComponentActivity() {
                         "Configuración: ${configuracionGemma != null}"
             )
 
-            Toast.makeText(
+            Aviso.makeText(
                 this,
                 "Clic detectado en descarga Gemma",
                 Toast.LENGTH_SHORT
@@ -141,10 +141,10 @@ class ConfiguracionActivity : ComponentActivity() {
                 SesionLocal(this@ConfiguracionActivity).actualizarNivel(nuevo)
                 nivel = nuevo
                 mostrarNivel()
-                Toast.makeText(this@ConfiguracionActivity, "Nivel actualizado", Toast.LENGTH_SHORT).show()
+                Aviso.makeText(this@ConfiguracionActivity, "Nivel actualizado", Toast.LENGTH_SHORT).show()
             } catch (e: Exception) {
                 Log.e("CONFIG", "No se pudo guardar el nivel", e)
-                Toast.makeText(
+                Aviso.makeText(
                     this@ConfiguracionActivity,
                     "No se pudo guardar: ${e.message}",
                     Toast.LENGTH_LONG
@@ -164,7 +164,7 @@ class ConfiguracionActivity : ComponentActivity() {
             .setPositiveButton("Borrar") { _, _ ->
                 CacheLocal(this).borrar()
                 NotificacionLocal(this).borrar()
-                Toast.makeText(this, "Datos borrados", Toast.LENGTH_SHORT).show()
+                Aviso.makeText(this, "Datos borrados", Toast.LENGTH_SHORT).show()
             }
             .setNegativeButton("Cancelar", null)
             .show()
@@ -192,7 +192,7 @@ class ConfiguracionActivity : ComponentActivity() {
                         )
 
                         if (eliminado) {
-                            Toast.makeText(
+                            Aviso.makeText(
                                 this@ConfiguracionActivity,
                                 "Modelo eliminado correctamente",
                                 Toast.LENGTH_LONG
@@ -206,7 +206,7 @@ class ConfiguracionActivity : ComponentActivity() {
                         } else {
                             btnEliminarGemma.isEnabled = true
 
-                            Toast.makeText(
+                            Aviso.makeText(
                                 this@ConfiguracionActivity,
                                 "No se pudo eliminar completamente el modelo",
                                 Toast.LENGTH_LONG
@@ -218,7 +218,7 @@ class ConfiguracionActivity : ComponentActivity() {
 
                         btnEliminarGemma.isEnabled = true
 
-                        Toast.makeText(
+                        Aviso.makeText(
                             this@ConfiguracionActivity,
                             "Error: ${e.message}",
                             Toast.LENGTH_LONG
@@ -330,7 +330,7 @@ class ConfiguracionActivity : ComponentActivity() {
         val configuracion = configuracionGemma
 
         if (configuracion == null) {
-            Toast.makeText(
+            Aviso.makeText(
                 this,
                 "La configuración de Gemma no está disponible",
                 Toast.LENGTH_SHORT
@@ -388,7 +388,7 @@ class ConfiguracionActivity : ComponentActivity() {
 
             tvEstadoGemma.text = "No se pudo iniciar la descarga"
 
-            Toast.makeText(
+            Aviso.makeText(
                 this,
                 "Error: ${e.message}",
                 Toast.LENGTH_LONG
@@ -412,7 +412,7 @@ class ConfiguracionActivity : ComponentActivity() {
 
         tvEstadoGemma.text = "Descarga cancelada"
 
-        Toast.makeText(
+        Aviso.makeText(
             this,
             "Descarga cancelada",
             Toast.LENGTH_SHORT
@@ -488,7 +488,7 @@ class ConfiguracionActivity : ComponentActivity() {
                         tvEstadoGemma.text =
                             "Descarga fallida. Código: $motivo"
 
-                        Toast.makeText(
+                        Aviso.makeText(
                             this@ConfiguracionActivity,
                             "No se pudo descargar Gemma",
                             Toast.LENGTH_LONG
@@ -516,7 +516,7 @@ class ConfiguracionActivity : ComponentActivity() {
                             tvEstadoGemma.text =
                                 "Descarga completa. Pendiente de verificar con Supabase."
 
-                            Toast.makeText(
+                            Aviso.makeText(
                                 this@ConfiguracionActivity,
                                 "No se pudo verificar la configuración del modelo",
                                 Toast.LENGTH_LONG
@@ -541,7 +541,7 @@ class ConfiguracionActivity : ComponentActivity() {
                                 tvProgresoGemma.visibility = View.GONE
                                 btnDescargarGemma.visibility = View.GONE
 
-                                Toast.makeText(
+                                Aviso.makeText(
                                     this@ConfiguracionActivity,
                                     "Gemma instalado correctamente",
                                     Toast.LENGTH_LONG
@@ -560,7 +560,7 @@ class ConfiguracionActivity : ComponentActivity() {
                             tvEstadoGemma.text =
                                 "El modelo no superó la verificación."
 
-                            Toast.makeText(
+                            Aviso.makeText(
                                 this@ConfiguracionActivity,
                                 "Error de integridad: ${e.message}",
                                 Toast.LENGTH_LONG

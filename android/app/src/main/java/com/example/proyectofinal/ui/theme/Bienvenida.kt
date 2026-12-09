@@ -33,7 +33,7 @@ class BienvenidaActivity : ComponentActivity() {
             }
         } catch (e: Throwable) {
             Log.e("BIENVENIDA", "Error al abrir la bienvenida", e)
-            Toast.makeText(this, "Error en Bienvenida: $e", Toast.LENGTH_LONG).show()
+            Aviso.makeText(this, "Ocurrió un problema. Intenta nuevamente.", Toast.LENGTH_LONG).show()
         }
     }
 }

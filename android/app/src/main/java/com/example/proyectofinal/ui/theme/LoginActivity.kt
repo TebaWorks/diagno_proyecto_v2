@@ -109,7 +109,7 @@ class LoginActivity : ComponentActivity() {
         if (!valido) return
 
         if (!Conexion.hayInternet(this)) {
-            Toast.makeText(this, "Necesitas internet para iniciar sesión", Toast.LENGTH_LONG).show()
+            Aviso.makeText(this, "Necesitas internet para iniciar sesión", Toast.LENGTH_LONG).show()
             return
         }
 
@@ -138,7 +138,7 @@ class LoginActivity : ComponentActivity() {
     // Inicio con Google (selector de cuentas del teléfono)
     private fun ingresarConGoogle() {
         if (!Conexion.hayInternet(this)) {
-            Toast.makeText(this, "Necesitas internet para iniciar sesión", Toast.LENGTH_LONG).show()
+            Aviso.makeText(this, "Necesitas internet para iniciar sesión", Toast.LENGTH_LONG).show()
             return
         }
         cargando(true)
@@ -151,11 +151,11 @@ class LoginActivity : ComponentActivity() {
                 cargando(false)   // el usuario cerró el selector: no es un error
             } catch (e: NoCredentialException) {
                 cargando(false)
-                Toast.makeText(this@LoginActivity, "No hay cuentas de Google en este teléfono", Toast.LENGTH_LONG).show()
+                Aviso.makeText(this@LoginActivity, "No hay cuentas de Google en este teléfono", Toast.LENGTH_LONG).show()
             } catch (e: Exception) {
                 Log.e("LOGIN", "Error con Google", e)
                 cargando(false)
-                Toast.makeText(this@LoginActivity, "No se pudo iniciar sesión con Google", Toast.LENGTH_LONG).show()
+                Aviso.makeText(this@LoginActivity, "No se pudo iniciar sesión con Google", Toast.LENGTH_LONG).show()
             }
         }
     }

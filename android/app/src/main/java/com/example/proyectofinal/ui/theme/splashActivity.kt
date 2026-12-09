@@ -54,7 +54,7 @@ class SplashActivity : ComponentActivity() {
                     EstadoSesion.REVOCADA -> {
                         sesion.borrar()
                         CacheLocal(this@SplashActivity).borrar()
-                        Toast.makeText(
+                        Aviso.makeText(
                             this@SplashActivity,
                             "Tu sesión expiró. Vuelve a iniciar sesión.",
                             Toast.LENGTH_LONG
@@ -76,7 +76,7 @@ class SplashActivity : ComponentActivity() {
                 throw e
             } catch (e: Throwable) {
                 Log.e("SPLASH", "Error al abrir la siguiente pantalla", e)
-                Toast.makeText(
+                Aviso.makeText(
                     this@SplashActivity, "No se pudo iniciar la app. Intenta de nuevo.", Toast.LENGTH_LONG
                 ).show()
             }

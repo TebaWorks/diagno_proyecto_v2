@@ -235,7 +235,7 @@ class chat_con_ia : ComponentActivity() {
             barraAdjunto.visibility = View.VISIBLE
         } catch (e: Exception) {
             Log.e("CHAT", "No se pudo leer la foto", e)
-            Toast.makeText(this, "No se pudo leer la foto", Toast.LENGTH_SHORT).show()
+            Aviso.makeText(this, "No se pudo leer la foto", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -292,7 +292,7 @@ class chat_con_ia : ComponentActivity() {
         // Sin internet: responde el asistente local (fichas o Gemma)
         if (!Conexion.hayInternet(this)) {
             if (foto != null) {
-                Toast.makeText(this, "Las fotos necesitan internet. Escribe tu consulta.", Toast.LENGTH_LONG).show()
+                Aviso.makeText(this, "Las fotos necesitan internet. Escribe tu consulta.", Toast.LENGTH_LONG).show()
                 return
             }
             responderSinConexion(textoEscrito)
@@ -415,7 +415,7 @@ class chat_con_ia : ComponentActivity() {
     private fun abrirAnalisis() {
         if (esperando) return
         if (!Conexion.hayInternet(this)) {
-            Toast.makeText(this, "El análisis completo necesita internet", Toast.LENGTH_LONG).show()
+            Aviso.makeText(this, "El análisis completo necesita internet", Toast.LENGTH_LONG).show()
             return
         }
         esperando = true
@@ -437,7 +437,7 @@ class chat_con_ia : ComponentActivity() {
                 )
             } catch (e: Exception) {
                 Log.e("CHAT", "No se pudo generar el análisis", e)
-                Toast.makeText(
+                Aviso.makeText(
                     this@chat_con_ia,
                     "No pude generar el análisis. Inténtalo de nuevo.",
                     Toast.LENGTH_LONG

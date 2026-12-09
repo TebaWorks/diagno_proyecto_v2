@@ -42,7 +42,7 @@ class camara_adjuntar : ComponentActivity() {
             if (concedido) {
                 iniciarCamara()
             } else {
-                Toast.makeText(
+                Aviso.makeText(
                     this,
                     "Sin permiso de cámara. Puedes elegir una foto de la galería.",
                     Toast.LENGTH_LONG
@@ -113,7 +113,7 @@ class camara_adjuntar : ComponentActivity() {
             p.bindToLifecycle(this, selector, preview, imageCapture)
         } catch (e: Exception) {
             Log.e("CAMARA", "No se pudo abrir la cámara", e)
-            Toast.makeText(this, "No se pudo abrir esa cámara", Toast.LENGTH_SHORT).show()
+            Aviso.makeText(this, "No se pudo abrir esa cámara", Toast.LENGTH_SHORT).show()
             camaraTrasera = true
         }
     }
@@ -132,7 +132,7 @@ class camara_adjuntar : ComponentActivity() {
 
                 override fun onError(e: ImageCaptureException) {
                     Log.e("CAMARA", "No se pudo tomar la foto", e)
-                    Toast.makeText(
+                    Aviso.makeText(
                         this@camara_adjuntar, "No se pudo tomar la foto", Toast.LENGTH_SHORT
                     ).show()
                 }
@@ -154,7 +154,7 @@ class camara_adjuntar : ComponentActivity() {
                 devolver(archivo)
             } catch (e: Exception) {
                 Log.e("CAMARA", "Error con la galería", e)
-                Toast.makeText(this@camara_adjuntar, "No se pudo usar esa imagen", Toast.LENGTH_SHORT).show()
+                Aviso.makeText(this@camara_adjuntar, "No se pudo usar esa imagen", Toast.LENGTH_SHORT).show()
             }
         }
     }

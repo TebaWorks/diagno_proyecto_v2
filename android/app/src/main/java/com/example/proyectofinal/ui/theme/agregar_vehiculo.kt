@@ -115,7 +115,7 @@ class AgregarVehiculoActivity : AppCompatActivity() {
             spCombustible.selectedItemPosition == 0 ||
             etKm.text.isNullOrBlank()
         ) {
-            Toast.makeText(this, "Completa todos los campos", Toast.LENGTH_SHORT).show()
+            Aviso.makeText(this, "Completa todos los campos", Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -134,11 +134,11 @@ class AgregarVehiculoActivity : AppCompatActivity() {
         lifecycleScope.launch {
             try {
                 VehiculoRepositorio().agregar(tipo, marca, modelo, anio, combustible, km)
-                Toast.makeText(this@AgregarVehiculoActivity, "Vehículo guardado", Toast.LENGTH_SHORT).show()
+                Aviso.makeText(this@AgregarVehiculoActivity, "Vehículo guardado", Toast.LENGTH_SHORT).show()
                 finish()
             } catch (e: Exception) {
                 Log.e("VEHICULO", "No se pudo guardar", e)
-                Toast.makeText(
+                Aviso.makeText(
                     this@AgregarVehiculoActivity,
                     "No se pudo guardar: ${e.message}",
                     Toast.LENGTH_LONG

@@ -48,7 +48,7 @@ class ConsentimientoActivity : ComponentActivity() {
 
         Log.d("CONSENTIMIENTO", "Pantalla abierta. flujoGoogle=$flujoGoogle")
 
-        Toast.makeText(
+        Aviso.makeText(
             this,
             "Pantalla de consentimiento abierta",
             Toast.LENGTH_LONG
@@ -106,7 +106,7 @@ class ConsentimientoActivity : ComponentActivity() {
 
         btnAceptar.setOnClickListener {
             if (!Conexion.hayInternet(this)) {
-                Toast.makeText(
+                Aviso.makeText(
                     this,
                     "Necesitas internet para continuar",
                     Toast.LENGTH_LONG
@@ -156,7 +156,7 @@ class ConsentimientoActivity : ComponentActivity() {
                     btnAceptar.text = "Aceptar y continuar"
                     actualizar()
 
-                    Toast.makeText(
+                    Aviso.makeText(
                         this@ConsentimientoActivity,
                         "No hay cuentas de Google en este teléfono",
                         Toast.LENGTH_LONG
@@ -173,7 +173,7 @@ class ConsentimientoActivity : ComponentActivity() {
                     btnAceptar.text = "Aceptar y continuar"
                     actualizar()
 
-                    Toast.makeText(
+                    Aviso.makeText(
                         this@ConsentimientoActivity,
                         mensajeErrorAuth(e),
                         Toast.LENGTH_LONG

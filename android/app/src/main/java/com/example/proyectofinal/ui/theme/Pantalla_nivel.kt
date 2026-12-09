@@ -72,7 +72,7 @@ class NivelActivity : ComponentActivity() {
         val btnContinuar = findViewById<TextView>(R.id.btnContinuarNivel)
         btnContinuar.setOnClickListener {
             if (!Conexion.hayInternet(this)) {
-                Toast.makeText(this, "Necesitas internet para guardar tu nivel", Toast.LENGTH_LONG).show()
+                Aviso.makeText(this, "Necesitas internet para guardar tu nivel", Toast.LENGTH_LONG).show()
                 return@setOnClickListener
             }
             btnContinuar.isEnabled = false
@@ -87,7 +87,7 @@ class NivelActivity : ComponentActivity() {
                     startActivity(intent)
                 } catch (e: Exception) {
                     Log.e("NIVEL", "No se pudo guardar el nivel", e)
-                    Toast.makeText(this@NivelActivity, mensajeErrorAuth(e), Toast.LENGTH_LONG).show()
+                    Aviso.makeText(this@NivelActivity, mensajeErrorAuth(e), Toast.LENGTH_LONG).show()
                     btnContinuar.isEnabled = true
                     btnContinuar.alpha = 1f
                 }

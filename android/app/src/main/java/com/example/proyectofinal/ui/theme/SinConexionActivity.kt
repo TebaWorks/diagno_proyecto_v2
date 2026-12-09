@@ -84,7 +84,7 @@ class SinConexionActivity : ComponentActivity() {
     }
 
     private fun conexionRecuperada() {
-        Toast.makeText(this, "Conexión recuperada", Toast.LENGTH_SHORT).show()
+
         if (desdeInicio) irAInicio() else finish()
     }
 

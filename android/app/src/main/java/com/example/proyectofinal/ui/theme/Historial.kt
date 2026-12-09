@@ -83,7 +83,7 @@ class HistorialActivity : ComponentActivity() {
                 repo.obtener()
             } catch (e: Exception) {
                 Log.e("HISTORIAL", "No se pudo cargar", e)
-                Toast.makeText(
+                Aviso.makeText(
                     this@HistorialActivity,
                     "No se pudo cargar el historial: ${e.message}",
                     Toast.LENGTH_LONG
@@ -143,7 +143,7 @@ class HistorialActivity : ComponentActivity() {
                 cargar()
             } catch (e: Exception) {
                 Log.e("HISTORIAL", "No se pudo eliminar", e)
-                Toast.makeText(
+                Aviso.makeText(
                     this@HistorialActivity,
                     "No se pudo eliminar: ${e.message}",
                     Toast.LENGTH_LONG

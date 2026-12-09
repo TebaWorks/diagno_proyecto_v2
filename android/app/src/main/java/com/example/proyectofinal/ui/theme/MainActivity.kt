@@ -159,5 +159,5 @@ class MainActivity : FragmentActivity() {
         }
     }
 
-    private fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+    private fun toast(msg: String) = Aviso.makeText(this, msg, Toast.LENGTH_SHORT).show()
 }
