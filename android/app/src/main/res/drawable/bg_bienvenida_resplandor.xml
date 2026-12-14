@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fondo de la bienvenida: gris de la app con un resplandor naranja arriba -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Base: gris de la app -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/diagno_superficie" />
+        </shape>
+    </item>
+
+    <!-- Resplandor naranja que se desvanece hacia abajo -->
+    <item
+        android:gravity="top|fill_horizontal"
+        android:height="340dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#59F04B1A"
+                android:centerColor="#1AF04B1A"
+                android:endColor="#00F04B1A"
+                android:type="linear" />
+        </shape>
+    </item>
+</layer-list>

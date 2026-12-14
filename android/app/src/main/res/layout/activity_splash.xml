@@ -5,14 +5,13 @@
     android:layout_height="match_parent"
     android:background="@color/splash_fondo">
 
-    <!-- Foto del auto: cuando tengas splash_auto.jpg en drawable, cambia el src -->
     <ImageView
         android:id="@+id/imgFondoSplash"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:contentDescription="@null"
         android:scaleType="centerCrop"
-        android:src="@drawable/bg_splash" />
+        android:src="@drawable/bg_bienvenida" />
 
     <!-- Degradado oscuro para que se lea el texto -->
     <View
