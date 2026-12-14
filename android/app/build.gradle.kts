@@ -17,7 +17,7 @@ android {
         applicationId = "com.example.proyectofinal"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
+        versionCode = 3
         versionName = "1.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -25,7 +25,7 @@ android {
         // Reemplaza con los datos de tu proyecto (Project Settings > API)
         buildConfigField("String", "SUPABASE_URL", "\"https://utqtxuxdizxavagckblf.supabase.co\"")
         buildConfigField("String", "SUPABASE_KEY", "\"sb_publishable_v0NLU7ZpsVESMxyb73m94g_VwXbHfwD\"")
-        // hCaptcha: clave pública del sitio (la de prueba siempre aprueba; reemplazar por la real)
+        // hCaptcha: clave pública del sitio (la clave secreta nunca va en la app)
         buildConfigField("String", "HCAPTCHA_SITE_KEY", "\"6dd2b358-8186-4ecc-8722-a3701bae3446\"")
     }
 

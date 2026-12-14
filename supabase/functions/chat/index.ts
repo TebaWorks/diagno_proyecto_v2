@@ -548,6 +548,6 @@ Deno.serve(async (req) => {
     if (e instanceof Error && e.message === "CUOTA") {
       return json({ error: "El asistente alcanzó su límite de uso. Intenta en unos minutos." }, 503);
     }
-    return json({ error: "Error interno del servidor", detalle: String((e as any)?.message ?? e) }, 500);
+    return json({ error: "Error interno del servidor" }, 500);
   }
 });

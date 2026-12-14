@@ -38,7 +38,7 @@ create trigger al_registrar_usuario
   after insert on auth.users
   for each row execute function public.crear_perfil();
 
--- 3. Reparar las cuentas que quedaron sin perfil (como la tuya)
+-- 3. Crear el perfil de las cuentas existentes que no lo tenían
 insert into public.perfil (id, nombre_completo)
 select u.id, coalesce(nullif(trim(u.raw_user_meta_data ->> 'nombre'), ''), split_part(u.email, '@', 1))
 from auth.users u

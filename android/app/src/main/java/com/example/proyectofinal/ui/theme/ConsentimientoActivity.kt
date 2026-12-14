@@ -44,9 +44,7 @@ class ConsentimientoActivity : ComponentActivity() {
         val flujoGoogle = intent.getBooleanExtra(
             EXTRA_FLUJO_GOOGLE,
             false
-        )
-
-        Log.d("CONSENTIMIENTO", "Pantalla abierta. flujoGoogle=$flujoGoogle")
+        ) 
 
         Aviso.makeText(
             this,
